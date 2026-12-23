@@ -127,3 +127,13 @@ They do not establish live model mapping accuracy.
 - Validation record numbers count CSV records, including the header.
 - No production logistics integration or operational shipment writes.
 - The Vite proxy is for development; a production hosting setup is not included.
+
+## Screenshots
+
+### Column mapping review
+
+![Shipment column mapping interface](docs/images/mapping-review.png)
+
+### Saved validation reports
+
+![Saved validation report interface](docs/images/saved-report.png)
