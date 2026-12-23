@@ -1,0 +1,31 @@
+.shell { max-width: 1280px; margin: auto; padding: 32px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 28px; border-bottom: 1px solid #dedfd9; }
+header strong { font-size: 25px; }
+.badge { padding: 10px 14px; border-radius: 24px; background: #e7eee7; color: #385d4c; font-size: 14px; }
+.intro { padding: 70px 0 52px; }
+.eyebrow { color: #286a63; font-size: 13px; letter-spacing: 2px; }
+h1 { font-size: clamp(38px, 5vw, 66px); font-weight: 500; line-height: 1.12; margin: 24px 0; }
+h2 { font-size: 25px; font-weight: 500; margin: 18px 0 24px; }
+.subtitle, .muted { color: #687780; line-height: 1.7; }
+.subtitle { font-size: 20px; max-width: 720px; }
+.workspace { display: grid; grid-template-columns: 340px minmax(0, 1fr); align-items: start; gap: 26px; }
+.panel { background: #fffefa; border: 1px solid #dedfd9; border-radius: 18px; padding: 28px; min-width: 0; }
+.results { display: grid; gap: 22px; min-width: 0; }
+label { display: block; margin-bottom: 12px; }
+input[type=file] { display: block; width: 100%; padding: 20px 10px; border: 1px dashed #a9bdb0; border-radius: 10px; }
+button { width: 100%; padding: 17px; border: 0; border-radius: 10px; background: #192d3b; color: white; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.error { padding: 14px; border-radius: 8px; background: #fff0ed; color: #a32a23; }
+.exception { border-top: 1px solid #dedfd9; padding: 20px 0 4px; }
+li { line-height: 1.7; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+th, td { padding: 14px 10px; border-bottom: 1px solid #dedfd9; white-space: nowrap; }
+footer { padding: 40px 0 10px; color: #687780; font-size: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 800px) {
+  .shell { padding: 20px; }
+  header { align-items: flex-start; flex-direction: column; }
+  .workspace { grid-template-columns: 1fr; }
+  .intro { padding-top: 40px; }
+}

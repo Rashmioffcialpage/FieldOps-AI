@@ -1,0 +1,14 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #192d3b;
+  background: #f6f5f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #286a63;
+  outline-offset: 4px;
+}

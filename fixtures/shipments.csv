@@ -1,0 +1,7 @@
+shipment_id,destination,status,expected_delivery
+SHP-001,Boston,in_transit,2026-12-28
+SHP-002,New York,delayed,2026-12-29
+SHP-003,Chicago,teleported,2026-12-30
+SHP-004,,pending,2026-12-31
+SHP-001,Austin,pending,2026-12-30
+SHP-005,Seattle,pending,not-a-date
