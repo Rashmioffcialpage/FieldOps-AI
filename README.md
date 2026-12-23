@@ -126,7 +126,7 @@ They do not establish live model mapping accuracy.
   business correctness.
 - Validation record numbers count CSV records, including the header.
 - No production logistics integration or operational shipment writes.
-- The Vite proxy is for development; a production hosting setup is not included.
+- Vite provides the development proxy; Docker uses Nginx to serve the frontend and proxy API requests. Public hosting is not configured.
 
 ## Screenshots
 
@@ -137,3 +137,67 @@ They do not establish live model mapping accuracy.
 ### Saved validation reports
 
 ![Saved validation report interface](docs/images/saved-report.png)
+
+## Docker setup
+
+Requires Docker Desktop with its engine running.
+
+### Validation and saved reports
+
+```bash
+docker compose -p fieldops-demo -f compose.yaml up -d --build --wait
+```
+
+Open http://localhost:5177.
+
+The API is available at http://localhost:8041/docs.
+No Gemini key is required for validation or saved reports.
+
+### Optional Gemini suggestions
+
+Configure your local credentials:
+
+```bash
+python scripts/configure_gemini.py
+```
+
+Then start with the Gemini override:
+
+```bash
+docker compose -p fieldops-demo -f compose.yaml -f compose.gemini.yaml up -d --build --wait
+```
+
+The API receives credentials at runtime. The `.env` file is excluded
+from Git and Docker builds. Suggestion requests consume Gemini quota.
+
+### Storage and shutdown
+
+Docker reports use the `report-data` named volume, separate from the
+local Python application's database. Reports survive API container
+replacement.
+
+Stop the stack while preserving reports:
+
+```bash
+docker compose -p fieldops-demo -f compose.yaml down
+```
+
+Adding `--volumes` deletes the stack's saved report data.
+
+### Integration checks
+
+With the stack running:
+
+```bash
+python scripts/smoke_stack.py
+```
+
+This saves one synthetic report and checks frontend HTML, API proxying,
+validation, and saved history without Gemini requests.
+
+The Docker integration workflow also verifies report persistence after
+replacing the API container. It does not automate browser interactions
+or evaluate live Gemini mapping quality.
+
+Docker provides a reproducible local runtime. Authentication, tenant
+isolation, and production logistics integrations are not implemented.
