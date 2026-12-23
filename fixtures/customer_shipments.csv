@@ -1,0 +1,4 @@
+tracking_number,delivery_city,delivery_state,eta
+CUST-001,Boston,in_transit,2026-12-28
+CUST-002,Austin,delayed,2026-12-29
+CUST-003,Seattle,teleported,2026-12-30

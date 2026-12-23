@@ -29,3 +29,9 @@ footer { padding: 40px 0 10px; color: #687780; font-size: 14px; }
   .workspace { grid-template-columns: 1fr; }
   .intro { padding-top: 40px; }
 }
+
+.mapping-toggle { display: flex; align-items: center; gap: 10px; margin: 22px 0; line-height: 1.5; }
+.mapping-fields { margin: 20px 0; padding: 16px; border: 1px solid #dedfd9; border-radius: 10px; min-width: 0; }
+.mapping-fields legend { padding: 0 6px; }
+.mapping-fields label { font-size: 14px; }
+.mapping-fields input { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #a9bdb0; border-radius: 6px; background: white; color: #192d3b; }

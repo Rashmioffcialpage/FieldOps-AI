@@ -109,3 +109,31 @@ async def validate_import(file: UploadFile = File(...)):
         return validate_csv(data)
     except (ValueError, csv.Error) as error:
         raise HTTPException(422, str(error)) from None
+
+
+from fastapi import Form
+from services.api.mapping import map_csv
+
+
+@app.post("/imports/validate-mapped")
+async def validate_mapped_import(
+    file: UploadFile = File(...),
+    mapping: str = Form(...),
+):
+    try:
+        data = await file.read(MAX_BYTES + 1)
+    finally:
+        await file.close()
+
+    if len(data) > MAX_BYTES:
+        raise HTTPException(413, "CSV exceeds the 1 MB limit.")
+
+    try:
+        canonical = map_csv(data, mapping)
+        result = validate_csv(canonical)
+    except (ValueError, csv.Error) as error:
+        raise HTTPException(422, str(error)) from None
+
+    result["mapping_applied"] = True
+    result["mapping"] = __import__("json").loads(mapping)
+    return result

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import './App.css'
+import MappingFields, { initialMapping } from './MappingFields'
 
 type ValidationResult = {
   accepted_count: number
@@ -23,6 +24,8 @@ export default function App() {
   const [result, setResult] = useState<ValidationResult | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [customMapping, setCustomMapping] = useState(false)
+  const [mapping, setMapping] = useState(initialMapping)
 
   async function validate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -40,8 +43,14 @@ export default function App() {
     try {
       const body = new FormData()
       body.append('file', file)
+      if (customMapping) {
+        body.append('mapping', JSON.stringify(mapping))
+      }
 
-      const response = await fetch('/api/imports/validate', {
+      const endpoint = customMapping
+        ? '/api/imports/validate-mapped'
+        : '/api/imports/validate'
+      const response = await fetch(endpoint, {
         method: 'POST',
         body,
         signal: AbortSignal.timeout(20_000),
@@ -102,6 +111,32 @@ export default function App() {
             Required columns: shipment_id, destination, status,
             expected_delivery.
           </p>
+          <label className="mapping-toggle">
+            <input
+              type="checkbox"
+              checked={customMapping}
+              disabled={busy}
+              onChange={(event) => {
+                setCustomMapping(event.target.checked)
+                setResult(null)
+                setError('')
+              }}
+            />
+            Map customer column names
+          </label>
+
+          {customMapping && (
+            <MappingFields
+              mapping={mapping}
+              disabled={busy}
+              onChange={(next) => {
+                setMapping(next)
+                setResult(null)
+                setError('')
+              }}
+            />
+          )}
+
           <button disabled={!file || busy}>
             {busy ? 'Validating…' : 'Validate shipments →'}
           </button>
