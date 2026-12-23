@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import './App.css'
+import SuggestMappingButton from './SuggestMappingButton'
 import MappingFields, { initialMapping } from './MappingFields'
 
 type ValidationResult = {
@@ -79,7 +80,7 @@ export default function App() {
     <main className="shell">
       <header>
         <strong>FieldOps AI</strong>
-        <span className="badge">CSV validation · No AI request</span>
+        <span className="badge">Shipment validation · Review before import</span>
       </header>
 
       <section className="intro">
@@ -136,6 +137,19 @@ export default function App() {
               }}
             />
           )}
+
+          <SuggestMappingButton
+            key={file ? `${file.name}-${file.size}-${file.lastModified}` : 'empty'}
+            file={file}
+            busy={busy}
+            onBusy={setBusy}
+            onApply={(next) => {
+              setMapping(next)
+              setCustomMapping(true)
+              setResult(null)
+              setError('')
+            }}
+          />
 
           <button disabled={!file || busy}>
             {busy ? 'Validating…' : 'Validate shipments →'}

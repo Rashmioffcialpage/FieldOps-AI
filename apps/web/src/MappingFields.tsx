@@ -24,7 +24,7 @@ export default function MappingFields({ mapping, disabled, onChange }: Props) {
       <legend>Review source columns</legend>
       <p className="muted">
         Enter the exact CSV column for each shipment field.
-        These are editable examples, not AI suggestions.
+        Review each match, including any AI suggestions, before validating.
         Unmapped columns are excluded from validation.
       </p>
       {(Object.keys(mapping) as (keyof ColumnMapping)[]).map((target) => (

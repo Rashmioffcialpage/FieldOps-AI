@@ -137,3 +137,29 @@ async def validate_mapped_import(
     result["mapping_applied"] = True
     result["mapping"] = __import__("json").loads(mapping)
     return result
+
+
+from starlette.concurrency import run_in_threadpool
+from services.api.llm import SuggestionError, suggest_mapping
+from services.api.suggestions import extract_headers
+
+
+@app.post("/imports/suggest-mapping")
+async def suggest_import_mapping(file: UploadFile = File(...)):
+    try:
+        data = await file.read(MAX_BYTES + 1)
+    finally:
+        await file.close()
+
+    if len(data) > MAX_BYTES:
+        raise HTTPException(413, "CSV exceeds the 1 MB limit.")
+
+    try:
+        headers = extract_headers(data)
+    except (ValueError, csv.Error) as error:
+        raise HTTPException(422, str(error)) from None
+
+    try:
+        return await run_in_threadpool(suggest_mapping, headers)
+    except SuggestionError as error:
+        raise HTTPException(502, str(error)) from None
