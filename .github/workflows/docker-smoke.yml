@@ -1,0 +1,60 @@
+name: Docker integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build and start stack
+        run: docker compose -p fieldops-demo -f compose.yaml up -d --build --wait
+
+      - name: Check validation and history
+        run: python scripts/smoke_stack.py
+
+      - name: Replace API container
+        run: docker compose -p fieldops-demo -f compose.yaml up -d --force-recreate --wait api
+
+      - name: Verify persisted report after replacement
+        run: |
+          python - <<'PY'
+          import json
+          from urllib.request import urlopen
+
+          with urlopen("http://127.0.0.1:8041/imports/reports") as response:
+              rows = json.load(response)["reports"]
+          assert len(rows) == 1, rows
+
+          report_id = rows[0]["id"]
+          with urlopen(
+              "http://127.0.0.1:8041/imports/reports/" + report_id
+          ) as response:
+              report = json.load(response)["report"]
+
+          assert report["accepted_count"] == 2
+          assert report["rejected_count"] == 4
+          print("PASS — Report survives container replacement")
+          PY
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose -p fieldops-demo -f compose.yaml logs --no-color --tail=100
+
+      - name: Stop stack
+        if: always()
+        run: docker compose -p fieldops-demo -f compose.yaml down
