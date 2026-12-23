@@ -35,3 +35,7 @@ footer { padding: 40px 0 10px; color: #687780; font-size: 14px; }
 .mapping-fields legend { padding: 0 6px; }
 .mapping-fields label { font-size: 14px; }
 .mapping-fields input { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #a9bdb0; border-radius: 6px; background: white; color: #192d3b; }
+
+.report-history { margin-top: 28px; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.report-actions button, .report-history .exception button { width: auto; }

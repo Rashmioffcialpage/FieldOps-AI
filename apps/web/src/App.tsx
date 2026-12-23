@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import './App.css'
+import ReportHistory from './ReportHistory'
 import SuggestMappingButton from './SuggestMappingButton'
 import MappingFields, { initialMapping } from './MappingFields'
 
-type ValidationResult = {
+export type ValidationResult = {
   accepted_count: number
   rejected_count: number
   accepted: {
@@ -25,6 +26,7 @@ export default function App() {
   const [result, setResult] = useState<ValidationResult | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [reportLabel, setReportLabel] = useState('Current file validation')
   const [customMapping, setCustomMapping] = useState(false)
   const [mapping, setMapping] = useState(initialMapping)
 
@@ -67,6 +69,7 @@ export default function App() {
       }
 
       setResult(await response.json())
+      setReportLabel('Current file validation')
     } catch (error) {
       setError(
         error instanceof Error ? error.message : 'Could not validate the file.',
@@ -175,7 +178,7 @@ export default function App() {
           ) : (
             <>
               <div className="panel">
-                <p className="eyebrow">VALIDATION COMPLETE</p>
+                <p className="eyebrow">{reportLabel}</p>
                 <h2>
                   {result.accepted_count} accepted · {result.rejected_count} rejected
                 </h2>
@@ -236,6 +239,19 @@ export default function App() {
           )}
         </section>
       </div>
+
+      <ReportHistory
+        file={file}
+        mapping={customMapping ? mapping : null}
+        busy={busy}
+        onBusy={setBusy}
+        onOpen={(report, label) => {
+          setResult(report)
+          setReportLabel(label)
+          setError('')
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }}
+      />
 
       <footer>Local development demo · Review exceptions before import</footer>
     </main>

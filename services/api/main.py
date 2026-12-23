@@ -163,3 +163,8 @@ async def suggest_import_mapping(file: UploadFile = File(...)):
         return await run_in_threadpool(suggest_mapping, headers)
     except SuggestionError as error:
         raise HTTPException(502, str(error)) from None
+
+
+from services.api.report_routes import router as report_router
+
+app.include_router(report_router)
